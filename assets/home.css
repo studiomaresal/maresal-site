@@ -1,0 +1,47 @@
+/* MARESAL · maresal.de · Startseite (Website im Aufbau) — Kâğıt: gerahmtes Raster, Kilit unten */
+@font-face{font-family:"Archivo Expanded";font-weight:600;font-display:swap;src:url(fonts/ArchivoExpanded-SemiBold.woff2) format("woff2")}
+:root{--k:#0B0C09;--p:#ECEDE6;--g5:#55564F;--m:clamp(18px,4.2vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:var(--p);color:var(--k);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+footer p a:hover{text-decoration:underline;text-underline-offset:4px}
+.lab{font-family:"Archivo Expanded",Arial,sans-serif;font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.k{color:var(--g5);margin-right:14px}
+.mute{color:var(--g5)}
+.sg{width:15px;height:10px;margin-right:10px;display:inline-block;vertical-align:-1px}
+.row{display:flex;justify-content:space-between;padding:var(--m)}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:0 var(--m)}
+figure{display:flex;flex-direction:column;gap:16px;width:min(460px,84vw,max(344px,calc((100svh - 440px) * 4 / 5)))}
+#ras{display:block;width:100%;height:auto;aspect-ratio:760/950;background:var(--k);touch-action:none}
+figcaption{display:flex;justify-content:space-between;gap:16px}
+figcaption span{white-space:nowrap}
+footer{display:flex;flex-direction:column;align-items:center;gap:28px;padding:var(--m);text-align:center}
+.lock{display:block}
+.lockv{display:block;width:120px;height:auto}  /* Dikey kilit, Kılavuz s.04: Oran sabit */
+.links{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.legal{display:flex;gap:28px}
+.grain{position:fixed;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (max-width:640px){
+  :root{--m:28px}
+  .hide-s{display:none}
+  body{min-height:auto}
+  .row{padding:28px var(--m) 0}
+  main{padding:56px var(--m) 0}
+  figure{width:100%;gap:14px}
+  figcaption{flex-direction:column;gap:6px}
+  footer{padding:72px var(--m) 40px;gap:28px}
+  .lockv{width:136px}
+  .links{flex-direction:column;gap:14px;align-items:center}
+}
+
+#cap span{transition:opacity .6s ease}
+#cap.fade span{opacity:0}
+figcaption .k{margin-right:0}
+
+@media (max-height:860px) and (min-width:641px){:root{--m:28px}footer{gap:20px}figure{gap:12px}}
+
+/* Status: das Zeichen atmet langsam (im Aufbau) */
+.live{color:#FFB23D;animation:atmen 2.6s ease-in-out infinite}  /* Hinweis (koyu zemin rengi), bilinçli tercih */
+@keyframes atmen{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live{animation:none}}

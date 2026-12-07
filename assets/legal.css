@@ -1,0 +1,30 @@
+/* MARESAL · maresal.de · Impressum & Datenschutz — Kâğıt, gleiche Sprache wie die Startseite */
+@font-face{font-family:"Archivo Expanded";font-weight:600;font-display:swap;src:url(fonts/ArchivoExpanded-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-024F}
+:root{--k:#0B0C09;--p:#ECEDE6;--g5:#55564F;--line:#C9CAC2;--m:clamp(24px,4.2vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--p) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--k);font-family:"Instrument Sans",Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+a:hover{text-decoration-color:currentColor}
+.lab{font-family:"Archivo Expanded",Arial,sans-serif;font-weight:600;font-size:11px;letter-spacing:.2em;text-transform:uppercase;line-height:1.5}
+.mute{color:var(--g5)}
+.sg{width:15px;height:10px;margin-right:12px;flex:none;display:inline-block;vertical-align:-1px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:var(--m)}
+.lock{display:flex;align-items:flex-end;gap:14px;text-decoration:none}
+.lockh{display:block;height:44px;width:auto}  /* Yatay kilit, Kılavuz s.07: wordmark ≥ 80 px */
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;color:var(--g5)}
+nav a[aria-current]{color:var(--k)}
+.doc{flex:1;width:100%;max-width:calc(720px + 2 * var(--m));padding:clamp(24px,4vw,56px) var(--m) clamp(56px,7vw,96px);margin:0 auto}
+.doc>.lab{margin-bottom:18px}
+h1{font-family:"Archivo Expanded",Arial,sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(30px,4.6vw,60px);line-height:1.02;margin-bottom:clamp(32px,4vw,56px);hyphens:manual}
+h2{display:flex;align-items:center;margin:40px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+p,li{max-width:66ch}
+p+p{margin-top:12px}
+ul{margin:10px 0 0 20px}
+li+li{margin-top:6px}
+address{font-style:normal}
+.foot{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding:24px var(--m) var(--m);border-top:1px solid var(--line);color:var(--g5)}
+.foot a{text-decoration:none}
+@media (max-width:640px){.head{flex-direction:column;align-items:flex-start;gap:22px}.foot{flex-direction:column}}
