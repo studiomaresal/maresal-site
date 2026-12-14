@@ -1,0 +1,87 @@
+/* MARESAL · maresal.de · Website im Aufbau */
+@font-face{font-family:"Maresal Expanded";font-weight:600;font-display:swap;src:url(fonts/ArchivoExpanded-SemiBold.woff2) format("woff2")}
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-wdth-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format("woff2");unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--k:#0B0C09;--p:#ECEDE6;--g5:#55564F;--m:30px;--fs:12px;--fw:14px;--slh:30px;--slp:12px;--mid:44.51%;--col3:73.33%}
+@media (max-width:699px){:root{--m:16px;--fs:8.5px;--fw:10px;--slh:18px;--slp:7px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--k);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--k);outline-offset:3px}
+.t{font-family:"Archivo",Arial,sans-serif;font-weight:500;font-stretch:125%;font-size:var(--fs);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;line-height:1.2}
+.row{position:relative;height:calc(var(--fs)*1.2);margin:0 var(--m)}
+.row>*{position:absolute;top:0}
+.row .l{left:0}.row .c{left:calc(100vw * .4451 - var(--m))}.row .c3{left:calc(100vw * .7333 - var(--m))}.row .r{right:0}
+.cur{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- Startseite ---------- */
+body.home{overflow:hidden}
+.page{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:520px}
+.wm{position:absolute;left:0;top:calc(-0.2936vw);width:100vw;height:calc(13.0vw);display:block;color:var(--k);z-index:2;transition:color .3s ease .3s}
+.wm-space{height:12.70vw;flex:none}
+.page .top{margin-top:28px;flex:none}
+.band{position:relative;flex:1;margin:77px 0;background:transparent;cursor:default;outline-offset:-4px}
+.page .foot{margin-bottom:var(--m);flex:none}
+.slogan{position:absolute;left:0;right:0;top:50%;height:var(--slh);transform:translateY(-50%);z-index:2}
+.slogan span{position:absolute;top:0;height:var(--slh);padding:0 var(--slp);display:flex;align-items:center;font-family:"Maresal Expanded",Arial,sans-serif;font-weight:600;font-size:var(--fw);letter-spacing:.02em;text-transform:uppercase;color:var(--p);white-space:nowrap}
+.slogan span i{font-style:normal;display:block;transform:translateY(var(--dy,0px))}
+.slogan .s1{left:calc(var(--m) - var(--slp))}
+.slogan .s2{left:50%;transform:translateX(-50%)}
+.slogan .s3{right:calc(var(--m) - var(--slp))}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;clip-path:inset(50% 0 50% 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.fade{transition:opacity .3s ease}
+html:not(.drawn) .band{background:var(--k)}
+html.open .fade{opacity:0;pointer-events:none}
+html.open .wm{color:var(--p);transition-delay:.35s}
+html:not(.open) .wm{transition-delay:.2s}
+@media (max-width:699px){
+  .page{min-height:480px}
+  .page .top{margin-top:14px}
+  .band{margin:22px 0}
+  .page .foot{margin-bottom:24px;height:calc(var(--fs)*1.2*2 + 6px)}
+  .page .foot .r2{top:calc(var(--fs)*1.2 + 6px);right:0}
+}
+@media (prefers-reduced-motion:reduce){#sky,.fade,.wm{transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Rechtliches ---------- */
+body.legal .head{position:relative;height:110px}
+body.legal .head .home-link{position:absolute;left:var(--m);top:var(--m);line-height:0}
+body.legal .head .home-link svg{width:146px;height:auto;display:block}
+body.legal .head .row{position:absolute;left:0;right:0;top:36px}
+.doc{padding:80px var(--m) 120px}
+.doc .meta,.doc h1{margin-left:calc(100vw * .4451 - 2 * var(--m))}
+.doc .meta{color:var(--g5);margin-bottom:22px}
+.doc h1{font-family:"Archivo",Arial,sans-serif;font-weight:500;font-stretch:125%;font-size:56px;line-height:1;text-transform:uppercase;hyphens:manual;margin-bottom:96px;max-width:700px}
+.sec{display:grid;grid-template-columns:calc(100vw * .4451 - 2 * var(--m)) minmax(0,620px);border-top:1px solid rgba(11,12,9,.14);padding:26px 0 34px}
+.sec:last-of-type{border-bottom:1px solid rgba(11,12,9,.14)}
+.sec h2{font-family:"Archivo",Arial,sans-serif;font-weight:500;font-stretch:125%;font-size:12px;letter-spacing:.02em;text-transform:uppercase;line-height:1.5;padding-right:40px}
+.sec h2 svg{width:15px;height:auto;display:inline-block;margin-right:12px;vertical-align:-1px}
+.sec .b{font-family:"Archivo",Arial,sans-serif;font-weight:500;font-stretch:125%;font-size:14px;line-height:1.7;overflow-wrap:break-word;hyphens:auto}
+.sec .b a{border-bottom:1px solid rgba(11,12,9,.35)}
+.sec .b a:hover{text-decoration:none;border-color:var(--k)}
+.sec .b p+p,.sec .b p+ul,.sec .b ul+p{margin-top:14px}
+.sec ul{list-style:none}.sec li{padding-left:22px;position:relative}
+.sec li:before{content:"";position:absolute;left:0;top:.62em;width:10px;height:6.3px;background:var(--k);clip-path:polygon(29% 0,100% 0,71% 100%,0 100%)}
+address{font-style:normal}
+body.legal .foot{margin-bottom:var(--m)}
+@media (max-width:699px){
+  body.legal .head{height:80px}
+  body.legal .head .home-link{top:20px}
+  body.legal .head .home-link svg{width:110px}
+  body.legal .head .row{top:48px}
+  body.legal .head .row .c{left:0}
+  .doc{padding:30px var(--m) 70px}
+  .doc .meta,.doc h1{margin-left:0}
+  .doc h1{font-size:30px;margin-bottom:48px}
+  .sec{grid-template-columns:1fr;row-gap:12px;padding:20px 0 24px}
+  .sec h2{font-size:10px;padding-right:0}
+  .sec .b{font-size:13px}
+  body.legal .foot{margin-bottom:24px;height:calc(var(--fs)*1.2*2 + 6px)}
+  body.legal .foot .c3{display:none}
+  body.legal .foot .r2{top:calc(var(--fs)*1.2 + 6px);right:0}
+}
+@media (min-width:700px){.only-m{display:none}}
+@media (max-width:699px){.only-d{display:none}}
