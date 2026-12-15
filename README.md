@@ -16,3 +16,7 @@ Den gesamten Inhalt dieses Ordners in das Repository von maresal.de kopieren und
 
 ## Slogan ändern
 In `index.html` die drei Wörter in `<p class="slogan">` ersetzen, z. B. „Aus Einzelteilen / ein / System“.
+
+## Markenbuch (/marke/)
+Das Markenbuch liegt unter maresal.de/marke/. Es ist nicht verlinkt und für Suchmaschinen gesperrt (noindex).
+Wenn es nicht öffentlich sein soll: den Ordner `marke/` vor dem Hochladen löschen.

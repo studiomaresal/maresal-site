@@ -14,28 +14,34 @@ a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .row{position:relative;height:calc(var(--fs)*1.2);margin:0 var(--m)}
 .row>*{position:absolute;top:0}
 .row .l{left:0}.row .c{left:calc(100vw * .4451 - var(--m))}.row .c3{left:calc(100vw * .7333 - var(--m))}.row .r{right:0}
+.live{display:inline-block;width:1.05em;height:.66em;margin-right:.7em;vertical-align:-.02em;background:currentColor;clip-path:polygon(29% 0,100% 0,71% 100%,0 100%);animation:atmen 1.6s steps(1,end) infinite}
+@keyframes atmen{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.live{animation:none}}
 .cur{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Startseite ---------- */
 body.home{overflow:hidden}
 .page{position:relative;z-index:1;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:520px}
-.wm{position:absolute;left:0;top:calc(-0.2936vw);width:100vw;height:calc(13.0vw);display:block;color:var(--k);z-index:2;transition:color .3s ease .3s}
+.wm{position:absolute;left:0;top:calc(-0.2936vw);width:100vw;height:calc(13.0vw);display:block;color:var(--k);z-index:2;transition:color .5s ease}
 .wm-space{height:12.70vw;flex:none}
 .page .top{margin-top:28px;flex:none}
 .band{position:relative;flex:1;margin:77px 0;background:transparent;cursor:default;outline-offset:-4px}
 .page .foot{margin-bottom:var(--m);flex:none}
 .slogan{position:absolute;left:0;right:0;top:50%;height:var(--slh);transform:translateY(-50%);z-index:2}
-.slogan span{position:absolute;top:0;height:var(--slh);padding:0 var(--slp);display:flex;align-items:center;font-family:"Maresal Expanded",Arial,sans-serif;font-weight:600;font-size:var(--fw);letter-spacing:.02em;text-transform:uppercase;color:var(--p);white-space:nowrap}
+.slogan span{position:absolute;top:0;height:var(--slh);padding:0 var(--slp);display:flex;align-items:center;font-family:"Maresal Expanded",Arial,sans-serif;font-weight:600;font-size:var(--fw);letter-spacing:.02em;text-transform:uppercase;color:var(--k);background:#fff;white-space:nowrap;transition:color .4s ease,background-color .4s ease}
+html.night .slogan span{color:var(--p);background:transparent}
 .slogan span i{font-style:normal;display:block;transform:translateY(var(--dy,0px))}
 .slogan .s1{left:calc(var(--m) - var(--slp))}
 .slogan .s2{left:50%;transform:translateX(-50%)}
 .slogan .s3{right:calc(var(--m) - var(--slp))}
-#sky{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;clip-path:inset(50% 0 50% 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+#paper2{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 0% 0% at 50% 60%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 0% 0% at 50% 60%,#000 55%,transparent 100%)}
+#paper{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;pointer-events:none}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;pointer-events:none;opacity:0}
+.page .t>span,.page .t>a{background:#fff;padding:5px 9px;margin:-5px -9px}
+.page .foot .r,.page .top .r{margin-right:-9px}
 .fade{transition:opacity .3s ease}
-html:not(.drawn) .band{background:var(--k)}
 html.open .fade{opacity:0;pointer-events:none}
-html.open .wm{color:var(--p);transition-delay:.35s}
-html:not(.open) .wm{transition-delay:.2s}
+html.night .wm{color:var(--p)}
 @media (max-width:699px){
   .page{min-height:480px}
   .page .top{margin-top:14px}
@@ -43,7 +49,7 @@ html:not(.open) .wm{transition-delay:.2s}
   .page .foot{margin-bottom:24px;height:calc(var(--fs)*1.2*2 + 6px)}
   .page .foot .r2{top:calc(var(--fs)*1.2 + 6px);right:0}
 }
-@media (prefers-reduced-motion:reduce){#sky,.fade,.wm{transition:none!important}}
+@media (prefers-reduced-motion:reduce){#sky,.fade,.wm,.slogan span{transition:none!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Rechtliches ---------- */
@@ -85,3 +91,13 @@ body.legal .foot{margin-bottom:var(--m)}
 }
 @media (min-width:700px){.only-m{display:none}}
 @media (max-width:699px){.only-d{display:none}}
+
+/* Kopf: Zeichen + Wortmarke */
+body.legal .head{height:122px}
+body.legal .head .home-link svg.lockup{width:auto;height:52px}
+body.legal .head .row{top:var(--m)}
+@media (max-width:699px){
+  body.legal .head{height:104px}
+  body.legal .head .home-link svg.lockup{width:auto;height:34px}
+  body.legal .head .row{top:68px}
+}
