@@ -107,8 +107,12 @@
   function apply() {
     var k = ease(ph / .55), dusk = ease((ph - .35) / .65);       // 0–0,55: Wolke breitet sich aus · 0,35–1: es wird Abend
     var r = band.getBoundingClientRect(), cy = ((r.top + r.bottom) / 2) / window.innerHeight * 100;
-    var m = 'radial-gradient(ellipse ' + (k * 150).toFixed(1) + '% ' + (k * 170).toFixed(1) + '% at 50% ' + cy.toFixed(1) + '%,#000 55%,transparent 100%)';
-    paper2.style.webkitMaskImage = m; paper2.style.maskImage = m;
+    // Safari: eine Maske mit 0 % Größe zeigt alles – deshalb bei k = 0 ganz ausblenden und nie unter 1 % gehen
+    if (k <= 0) { paper2.style.visibility = 'hidden'; }
+    else {
+      var m = 'radial-gradient(ellipse ' + Math.max(1, k * 150).toFixed(1) + '% ' + Math.max(1, k * 170).toFixed(1) + '% at 50% ' + cy.toFixed(1) + '%,#000 55%,transparent 100%)';
+      paper2.style.webkitMaskImage = m; paper2.style.maskImage = m; paper2.style.visibility = 'visible';
+    }
     sky.style.opacity = dusk;
     root.classList.toggle('night', dusk > .55);
   }

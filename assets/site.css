@@ -34,7 +34,7 @@ html.night .slogan span{color:var(--p);background:transparent}
 .slogan .s1{left:calc(var(--m) - var(--slp))}
 .slogan .s2{left:50%;transform:translateX(-50%)}
 .slogan .s3{right:calc(var(--m) - var(--slp))}
-#paper2{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 0% 0% at 50% 60%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 0% 0% at 50% 60%,#000 55%,transparent 100%)}
+#paper2{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;pointer-events:none;visibility:hidden}
 #paper{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;pointer-events:none}
 #sky{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;z-index:0;pointer-events:none;opacity:0}
 .page .t>span,.page .t>a{background:#fff;padding:5px 9px;margin:-5px -9px}
